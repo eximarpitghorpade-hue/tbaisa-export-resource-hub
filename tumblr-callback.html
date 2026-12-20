@@ -1,27 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tumblr Authorization</title>
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Tumblr OAuth Callback</title>
 </head>
 <body>
-  <p>Completing Tumblr authorization. If this page does not redirect, enable JavaScript.</p>
+  <p id="msg">Completing Tumblr connection...</p>
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var code = params.get("code");
-      var state = params.get("state");
-      var error = params.get("error");
-      var target = "http://127.0.0.1:8001/content-distribution/tumblr/callback";
-      if (error) {
-        target += "?error=" + encodeURIComponent(error);
-      } else {
-        target += "?code=" + encodeURIComponent(code || "") +
-                  "&state=" + encodeURIComponent(state || "");
+      var code = params.get('code') || '';
+      var state = params.get('state') || '';
+      var error = params.get('error') || params.get('error_description') || '';
+      var target = 'http://127.0.0.1:8001/content-distribution/tumblr/callback';
+      var next = new URL(target);
+      if (code) next.searchParams.set('code', code);
+      if (state) next.searchParams.set('state', state);
+      if (error) next.searchParams.set('error', error);
+      if (!code && !state && !error) {
+        document.getElementById('msg').textContent = 'Missing OAuth data. Return to the local SEO Automation dashboard and start the connection again.';
+        return;
       }
-      window.location.replace(target);
+      window.location.replace(next.toString());
     })();
   </script>
 </body>
