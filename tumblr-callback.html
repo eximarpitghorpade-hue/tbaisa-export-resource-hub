@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tumblr Authorization</title>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+  <p>Completing Tumblr authorization. If this page does not redirect, enable JavaScript.</p>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get("code");
+      var state = params.get("state");
+      var error = params.get("error");
+      var target = "http://127.0.0.1:8001/content-distribution/tumblr/callback";
+      if (error) {
+        target += "?error=" + encodeURIComponent(error);
+      } else {
+        target += "?code=" + encodeURIComponent(code || "") +
+                  "&state=" + encodeURIComponent(state || "");
+      }
+      window.location.replace(target);
+    })();
+  </script>
+</body>
+</html>
