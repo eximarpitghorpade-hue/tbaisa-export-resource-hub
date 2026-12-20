@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Blogger OAuth Callback</title>
+</head>
+<body>
+  <p id="msg">Completing Blogger connection...</p>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get('code') || '';
+      var state = params.get('state') || '';
+      var error = params.get('error') || params.get('error_description') || '';
+      var target = 'http://127.0.0.1:8001/content-distribution/blogger/callback';
+      var next = new URL(target);
+      if (code) next.searchParams.set('code', code);
+      if (state) next.searchParams.set('state', state);
+      if (error) next.searchParams.set('error', error);
+      if (!code && !state && !error) {
+        document.getElementById('msg').textContent = 'Missing OAuth data. Return to the local SEO Automation dashboard and start the connection again.';
+        return;
+      }
+      window.location.replace(next.toString());
+    })();
+  </script>
+</body>
+</html>
